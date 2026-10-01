@@ -111,7 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    android-tools
     eigen
     freetype
     glm
@@ -127,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
   ]
   ++ lib.optionals (!clientLibOnly) [
+    android-tools
     avahi
     boost
     cli11
