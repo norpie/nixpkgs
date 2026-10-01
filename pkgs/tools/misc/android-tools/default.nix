@@ -50,6 +50,12 @@ stdenv.mkDerivation rec {
   ];
   propagatedBuildInputs = [ pythonEnv ];
 
+  # Bundled BoringSSL requires SSE2 for its x86 assembly, which is not part of
+  # the generic i686 baseline. Use its portable implementation on that target.
+  cmakeFlags = lib.optionals stdenv.hostPlatform.isx86_32 [
+    (lib.cmakeBool "OPENSSL_NO_ASM" true)
+  ];
+
   meta = {
     description = "Android SDK platform tools";
     longDescription = ''
